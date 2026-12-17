@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janhavi Bulbule portfolio</title>
-<meta name="claude:search" content="A soft, minimal and cute student portfolio for an AI engineer and full-stack developer. Visitors browse six projects by category, open details on each, and read about research, skills, education and contact links. Blush pink and lavender pastels, an elegant rounded serif, handwritten notes and a small illustrated desk scene in an arched frame.">
+<meta name="claude:search" content="A calm, minimal and professional student portfolio for an AI engineer and full-stack developer. Visitors browse six projects by category, open details on each, and read about research, skills, education and contact links. Warm white with muted rose and lavender accents, an elegant serif, and a small illustrated desk scene in an arched frame.">
 <meta name="description" content="Janhavi Bulbule: AI engineer and full-stack developer. Projects in LLM agents, semantic search, multimodal ML, healthcare tech and offline payments.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Janhavi Bulbule — AI Engineer &amp; Full-Stack Developer">
@@ -16,21 +16,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Plus+Jakarta+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#fffafa,#1f161b);
-  --blush:light-dark(#fbe6ea,#2b1d24);
-  --card:light-dark(#ffffff,#2a1f25);
-  --ink:light-dark(#3f2734,#fbe9ef);
-  --soft:light-dark(#7d6370,#c9b2bd);
-  --rose:light-dark(#c4587a,#f29bb6);
-  --roseBg:light-dark(#f7d3dc,#4a2b38);
-  --lav:light-dark(#ece4fb,#2d2540);
-  --lavInk:light-dark(#6c55a8,#c6b5f2);
-  --peach:light-dark(#fde6d8,#3d2a22);
-  --peachInk:light-dark(#b8643a,#f3b48f);
-  --sky:light-dark(#e1eefa,#1f2b38);
-  --skyInk:light-dark(#3f6c9c,#9fc4ec);
-  --line:light-dark(#f0dbe1,#3b2a33);
-  --shadow:light-dark(0 18px 40px -22px rgba(150,70,100,.35),0 18px 40px -22px rgba(0,0,0,.6));
+  --bg:light-dark(#fbf9f7,#18161a);
+  --blush:light-dark(#f4eeec,#211e23);
+  --card:light-dark(#ffffff,#222025);
+  --ink:light-dark(#26222a,#f3efed);
+  --soft:light-dark(#6a6370,#b9b2b8);
+  --rose:light-dark(#9c4565,#e3a3b9);
+  --roseBg:light-dark(#f3e4e9,#38262e);
+  --lav:light-dark(#efedf6,#26243a);
+  --lavInk:light-dark(#574a8c,#bdb3ea);
+  --peach:light-dark(#f6eee7,#2f2721);
+  --peachInk:light-dark(#9a5a33,#e7b391);
+  --sky:light-dark(#ebf1f6,#1d2630);
+  --skyInk:light-dark(#36597e,#a3c3e3);
+  --line:light-dark(#e9e3e1,#34313a);
+  --shadow:light-dark(0 14px 34px -24px rgba(40,30,40,.28),0 14px 34px -24px rgba(0,0,0,.6));
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,9 +39,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 0;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(34px,4.6vw,50px)}
 h2 em,h1 em{font-style:italic;color:var(--rose)}
+h1 em{color:inherit}
 h3{font-size:clamp(22px,2.3vw,27px)}
 p{margin:0}
 .hand{font-family:Caveat,cursive;font-size:24px;color:var(--rose);line-height:1}
@@ -56,19 +57,19 @@ p{margin:0}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px;padding-inline:max(6vw,18px);max-width:calc(1160px + 2 * max(6vw,18px))}
-.logo{font:italic 400 22px Fraunces,serif;font-variation-settings:"SOFT" 100;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
+.logo{font:italic 400 22px Fraunces,serif;font-variation-settings:"SOFT" 0;text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
 .logo svg{flex:none}
 .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 .links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);padding:10px 12px;border-radius:999px}
 .links a:hover{color:var(--ink);background:var(--blush)}
-@media(max-width:600px){.logo span{display:none}}
+@media(max-width:600px){.logo{font-size:19px}}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--blush),var(--bg))}
 .hero .wrap.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.hero .wrap.top{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(50px,8vw,100px);line-height:.98;margin-top:8px}
-.roles{margin-top:18px;font:italic 400 clamp(19px,2.2vw,24px)/1.4 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--soft)}
+.roles{margin-top:18px;font:italic 400 clamp(19px,2.2vw,24px)/1.4 Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--soft)}
 .intro{margin-top:22px;max-width:58ch;color:var(--ink)}
 .intro+.intro{margin-top:12px;color:var(--soft)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -76,14 +77,14 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px;padding-inlin
 .arch{aspect-ratio:4/5;border-radius:999px 999px 36px 36px;overflow:hidden;background:var(--roseBg);box-shadow:var(--shadow)}
 .arch svg,.arch img{width:100%;height:100%;object-fit:cover}
 .note{position:absolute;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:14px;line-height:1.35}
-.note b{display:block;font:500 22px Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--rose)}
+.note b{display:block;font:500 22px Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--rose)}
 .n1{left:-8%;bottom:14%;rotate:-4deg}
 .n2{right:-6%;top:12%;rotate:5deg}
 @media(max-width:500px){.n1{left:-2%}.n2{right:-2%}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
 @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fact{background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:var(--shadow)}
-.fact b{display:block;font:400 clamp(28px,3.4vw,38px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100}
+.fact b{display:block;font:400 clamp(28px,3.4vw,38px)/1 Fraunces,serif;font-variation-settings:"SOFT" 0}
 .fact span{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.4}
 .fact:nth-child(1) b{color:var(--rose)}.fact:nth-child(2) b{color:var(--lavInk)}.fact:nth-child(3) b{color:var(--peachInk)}.fact:nth-child(4) b{color:var(--skyInk)}
 
@@ -108,14 +109,14 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px;padding-inlin
 .kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{font-size:13.5px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--t);color:var(--k)}
 .pill.plain{background:transparent;border:1px solid var(--line);color:var(--soft)}
-.card h3 small{display:block;font:italic 400 17px/1.4 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--soft);margin-top:6px}
+.card h3 small{display:block;font:italic 400 17px/1.4 Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--soft);margin-top:6px}
 .card ul{margin:0;padding-left:18px}
 .card li{margin-top:4px}
 .card li::marker{color:var(--k)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .num{background:var(--t);border-radius:20px;padding:14px 16px}
-.num b{display:block;font:400 clamp(21px,2.3vw,27px)/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--k);white-space:nowrap}
+.num b{display:block;font:400 clamp(21px,2.3vw,27px)/1.1 Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--k);white-space:nowrap}
 .num span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px;line-height:1.4}
 .num.w2{grid-column:span 2}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
@@ -186,7 +187,7 @@ figure{margin:0}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 .box{border-radius:30px;padding:clamp(22px,3vw,32px);background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
 .box h3{margin-bottom:16px}
-.big{font:400 clamp(54px,7vw,76px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--rose)}
+.big{font:400 clamp(54px,7vw,76px)/1 Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--rose)}
 .award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding-block:10px}
 .award+.award{border-top:1px solid var(--line)}
 .medal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:500 17px Fraunces,serif;background:var(--t,var(--blush));color:var(--k,var(--rose))}
@@ -198,7 +199,7 @@ figure{margin:0}
 .reach{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .reach a{display:flex;flex-direction:column;align-items:center;text-decoration:none;background:var(--card);border-radius:24px;padding:16px 26px;box-shadow:var(--shadow);transition:transform .2s;min-width:220px}
 .reach a:hover{transform:translateY(-3px)}
-.reach b{font:italic 400 20px Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--rose)}
+.reach b{font:italic 400 20px Fraunces,serif;font-variation-settings:"SOFT" 0;color:var(--rose)}
 .reach span{font-size:14.5px;color:var(--soft);overflow-wrap:anywhere}
 footer{background:var(--blush);color:var(--soft);font-size:14px;padding:24px max(6vw,18px)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
@@ -209,7 +210,7 @@ footer a{text-decoration:none}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.2C1.2 8.4 3.3 5 6.7 5c2.1 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.2 5 17.3 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z" fill="var(--rose)"/></svg><span>Janhavi</span></a>
+    <a class="logo" href="#top">Janhavi Bulbule</a>
     <div class="links">
       <a href="#work">Work</a>
       <a href="#research">Research</a>
@@ -223,7 +224,6 @@ footer a{text-decoration:none}
 <header class="hero band" id="top">
   <div class="wrap top">
     <div>
-      <span class="hand">hi there, I'm</span>
       <h1>Janhavi <em>Bulbule</em></h1>
       <p class="roles">AI engineer, full-stack developer &amp; research enthusiast</p>
       <p class="intro">I build intelligent, practical software systems at the intersection of Artificial Intelligence, backend engineering, information retrieval and emerging technologies. My work spans LLM-powered applications, multimodal machine learning, healthcare technology, financial security and research-driven engineering.</p>
@@ -238,55 +238,43 @@ footer a{text-decoration:none}
     <div class="frame">
       <!-- To use a photo: replace the <svg> below with <img src="img/me.jpg" alt="Janhavi Bulbule"> -->
       <div class="arch">
-        <svg viewBox="0 0 400 500" role="img" aria-label="Illustration of a cosy desk: a pink laptop with a bow, a coffee mug with a heart, a little plant and sparkles">
+        <svg viewBox="0 0 400 500" role="img" aria-label="Illustration of a desk with a laptop showing checked code, a coffee mug and a plant">
           <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c9d6"/><stop offset="1" stop-color="#fde8ee"/></linearGradient>
-            <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b3c6"/><stop offset="1" stop-color="#e98fab"/></linearGradient>
-            <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dbe2"/><stop offset="1" stop-color="#e9c6d1"/></linearGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece4e2"/><stop offset="1" stop-color="#f7f3f1"/></linearGradient>
+            <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d3d6"/><stop offset="1" stop-color="#bdb5ba"/></linearGradient>
+            <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dfdc"/><stop offset="1" stop-color="#d9d0cc"/></linearGradient>
           </defs>
           <rect width="400" height="500" fill="url(#sky)"/>
           <circle cx="300" cy="120" r="70" fill="#fff" opacity=".45"/>
           <circle cx="90" cy="170" r="36" fill="#fff" opacity=".35"/>
-          <g opacity=".8"><rect x="60" y="70" width="120" height="140" rx="60" fill="#fff6f8"/><path d="M120 70v140M60 145h120" stroke="#f2c3d0" stroke-width="5"/></g>
+          <g opacity=".8"><rect x="60" y="70" width="120" height="140" rx="60" fill="#fbf8f7"/><path d="M120 70v140M60 145h120" stroke="#e3d9d6" stroke-width="5"/></g>
           <rect x="0" y="360" width="400" height="140" fill="url(#desk)"/>
-          <rect x="0" y="356" width="400" height="10" fill="#e7b9c7"/>
-          <ellipse cx="200" cy="372" rx="132" ry="10" fill="#d99db0" opacity=".5"/>
+          <rect x="0" y="356" width="400" height="10" fill="#cfc5c1"/>
+          <ellipse cx="200" cy="372" rx="132" ry="10" fill="#a99d9c" opacity=".5"/>
           <rect x="96" y="232" width="208" height="132" rx="14" fill="url(#lid)"/>
-          <rect x="108" y="244" width="184" height="108" rx="8" fill="#fff7f9"/>
-          <rect x="122" y="262" width="80" height="8" rx="4" fill="#d8c9f5"/>
-          <rect x="122" y="280" width="120" height="8" rx="4" fill="#f4c6d3"/>
-          <rect x="134" y="298" width="96" height="8" rx="4" fill="#d8c9f5"/>
-          <rect x="122" y="316" width="64" height="8" rx="4" fill="#f4c6d3"/>
-          <g fill="#c4587a"><circle cx="264" cy="266" r="8"/><circle cx="268" cy="302" r="8"/></g>
+          <rect x="108" y="244" width="184" height="108" rx="8" fill="#fdfcfb"/>
+          <rect x="122" y="262" width="80" height="8" rx="4" fill="#d3cdea"/>
+          <rect x="122" y="280" width="120" height="8" rx="4" fill="#e6cbd5"/>
+          <rect x="134" y="298" width="96" height="8" rx="4" fill="#d3cdea"/>
+          <rect x="122" y="316" width="64" height="8" rx="4" fill="#e6cbd5"/>
+          <g fill="#9c4565"><circle cx="264" cy="266" r="8"/><circle cx="268" cy="302" r="8"/></g>
           <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M260.5 266l2.5 2.5 4.5-5"/><path d="M264.5 302l2.5 2.5 4.5-5"/></g>
-          <path d="M72 364h256l-12 14H84z" fill="#f2a9bf"/>
-          <g transform="translate(200 232)">
-            <path d="M0 0c-10-14-34-18-36-6s22 14 36 6z" fill="#c4587a"/>
-            <path d="M0 0c10-14 34-18 36-6S14 8 0 0z" fill="#c4587a"/>
-            <path d="M-2 2l-12 22M2 2l12 22" stroke="#c4587a" stroke-width="5" stroke-linecap="round"/>
-            <circle r="6" fill="#a8456a"/>
-          </g>
+          <path d="M72 364h256l-12 14H84z" fill="#c9c2c6"/>
           <g transform="translate(318 318)">
             <path d="M8 18c4-10-4-14 0-24M20 18c4-10-4-14 0-24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
             <rect x="0" y="22" width="40" height="42" rx="10" fill="#fff"/>
             <path d="M40 32c14 0 14 20 0 20" stroke="#fff" stroke-width="6" fill="none"/>
-            <path d="M20 50s-9-5-9-11c0-4 5-6 9-2 4-4 9-2 9 2 0 6-9 11-9 11z" fill="#e98fab"/>
           </g>
           <g transform="translate(36 290)">
             <path d="M30 40C10 30 6 8 14 0c8 12 16 24 16 40z" fill="#9fcfb2"/>
             <path d="M30 40C48 28 52 10 46 2 38 14 30 26 30 40z" fill="#86c09f"/>
             <path d="M30 42c-4-16 0-28 2-34" stroke="#7bb594" stroke-width="3" fill="none"/>
-            <path d="M8 42h44l-6 32H14z" fill="#f6c8a8"/>
-          </g>
-          <g fill="#fff">
-            <path d="M330 210l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
-            <path d="M226 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
-            <path d="M60 250l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+            <path d="M8 42h44l-6 32H14z" fill="#d9c2ae"/>
           </g>
         </svg>
       </div>
       <div class="note n1"><b>9.2</b>CGPA at VIT Pune</div>
-      <div class="note n2"><span class="hand" style="font-size:21px">2 papers presented ✿</span></div>
+      <div class="note n2"><b>2 papers</b>presented in 2026</div>
     </div>
   </div>
   <div class="wrap">
@@ -302,7 +290,7 @@ footer a{text-decoration:none}
 <section class="band" id="work">
   <div class="wrap">
     <div class="head">
-      <div><span class="hand">things I've made</span><h2>Selected <em>work</em></h2></div>
+      <div><h2>Selected work</h2></div>
       <p>Team projects show the team size. Open any card to see how it works.</p>
     </div>
     <div class="chips" role="group" aria-label="Filter projects">
@@ -535,7 +523,7 @@ footer a{text-decoration:none}
 <section class="research band" id="research">
   <div class="wrap">
     <div class="head">
-      <div><span class="hand">papers &amp; ideas</span><h2>Research</h2></div>
+      <div><h2>Research</h2></div>
       <p>Two papers presented at conferences this year, and a patent draft from a team project.</p>
     </div>
     <div class="papers">
@@ -563,7 +551,7 @@ footer a{text-decoration:none}
 
 <section class="band" id="skills">
   <div class="wrap">
-    <div class="head"><div><span class="hand">my toolkit</span><h2>Skills</h2></div></div>
+    <div class="head"><div><h2>Skills</h2></div></div>
     <div class="skills" id="sk"></div>
   </div>
 </section>
@@ -588,8 +576,7 @@ footer a{text-decoration:none}
 
 <section class="contact band" id="contact">
   <div class="wrap">
-    <span class="hand">say hello ♡</span>
-    <h2>Let's build something <em>lovely</em></h2>
+    <h2>Let's work together</h2>
     <p>I'm looking for internships in AI and backend engineering. Email is the quickest way to reach me.</p>
     <div class="reach">
       <a href="mailto:janhavi.bulbule241@vit.edu"><b>Email</b><span>janhavi.bulbule241@vit.edu</span></a>
