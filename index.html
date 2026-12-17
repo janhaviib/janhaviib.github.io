@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janhavi Bulbule portfolio</title>
+<meta name="claude:search" content="A colourful student portfolio website for an AI engineer and full-stack developer. Visitors browse six projects filtered by category, open details on each, and read about research presentations, skills, education and contact links. It looks like an illustrated poster with bright yellow, cobalt, pink and orange bands, sticker-style cards and a collage illustration.">
+<meta name="description" content="Janhavi Bulbule: AI engineer and full-stack developer. Projects in LLM agents, semantic search, multimodal ML, healthcare tech and offline payments.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Janhavi Bulbule — AI Engineer &amp; Full-Stack Developer">
+<meta property="og:description" content="Projects in LLM agents, semantic search, multimodal ML, healthcare tech and offline payments.">
+<meta property="og:image" content="https://janhaviib.github.io/img/overview.webp">
+<meta property="og:url" content="https://janhaviib.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121214);
+  --ink:light-dark(#141414,#f4f1ea);
+  --soft:light-dark(#4a4a4a,#c2beb4);
+  --line:light-dark(#141414,#f4f1ea);
+  --sun:light-dark(#ffd23f,#2b2408);
+  --sunInk:light-dark(#141414,#ffd23f);
+  --card:light-dark(#ffffff,#1d1d21);
+  --tint:light-dark(#f6f4ee,#18181b);
+  --cobalt:#2340e8; --pink:#ff4f8b; --orange:#ff7a1a; --violet:#7b5cff; --yellow:#ffd23f; --mint:#2fcf9a;
+  --shadow:light-dark(#141414,#000000);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,52px);font-weight:700}
+h3{font-size:clamp(20px,2.4vw,26px);font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border:2.5px solid var(--line);border-radius:999px;font-weight:700;text-decoration:none;background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.btn.dark{background:light-dark(#141414,#ffd23f);color:light-dark(#fff,#141414);border-color:light-dark(#141414,#ffd23f)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--sun);border-bottom:2.5px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-inline:max(5vw,16px)}
+.mark{font:800 18px Unbounded,sans-serif;text-decoration:none;color:var(--sunInk);display:flex;align-items:center;gap:10px}
+.mark i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);border:2.5px solid #141414;display:grid;place-items:center;font-style:normal;color:#141414;font-size:13px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--sunInk)}
+.links a:hover{background:light-dark(#141414,#ffd23f);color:light-dark(#ffd23f,#141414)}
+@media(max-width:560px){.mark span{display:none}}
+
+/* hero */
+.hero{background:var(--sun);border-bottom:2.5px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:800;color:var(--sunInk);line-height:.98}
+.role{margin-top:16px;font:600 clamp(16px,1.8vw,20px)/1.4 Figtree,sans-serif;display:flex;flex-wrap:wrap;gap:8px}
+.role span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.intro{margin-top:20px;max-width:60ch;font-size:clamp(16px,1.6vw,18px)}
+.intro+.intro{margin-top:10px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card);box-shadow:4px 4px 0 var(--shadow)}
+.fact b{display:block;font:800 clamp(24px,3vw,34px)/1 Unbounded,sans-serif}
+.fact span{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.35}
+.fact:nth-child(1) b{color:var(--cobalt)}.fact:nth-child(2) b{color:var(--pink)}.fact:nth-child(3) b{color:var(--orange)}.fact:nth-child(4) b{color:var(--violet)}
+.art{width:100%;height:auto;max-height:560px}
+.art text{font-family:Figtree,sans-serif;font-weight:700}
+
+/* marquee */
+.tape{background:#141414;color:#fff;overflow:hidden;border-bottom:2.5px solid var(--line);white-space:nowrap}
+.tape div{display:inline-flex;gap:28px;padding:14px 0;animation:roll 40s linear infinite;font:600 15px Unbounded,sans-serif}
+.tape span:nth-child(4n+1){color:var(--yellow)}.tape span:nth-child(4n+2){color:#ff8fb6}.tape span:nth-child(4n+3){color:#8fa2ff}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* projects */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.head p{max-width:52ch;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{font:600 15px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:#141414;color:#fff;border-color:#141414}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--yellow);color:#141414;border-color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--yellow);color:#141414;border-color:var(--yellow)}}
+.chips button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:2px solid currentColor;vertical-align:-1px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{--c:var(--cobalt);border:2.5px solid var(--line);border-radius:24px;background:var(--card);box-shadow:6px 6px 0 var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:1/-1}
+.card[hidden]{display:none}
+.top{background:var(--c);color:#fff;padding:22px 24px 20px;border-bottom:2.5px solid var(--line)}
+.top .cat{display:inline-block;font:600 13px Figtree,sans-serif;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.top h3{color:#fff}
+.top .sub{margin-top:8px;font-size:16px;opacity:.95;max-width:60ch}
+.c-ai{--c:var(--cobalt)}.c-health{--c:#e23a75}.c-fin{--c:#e85d00}.c-product{--c:var(--violet)}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:18px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:14px;font-weight:600;border:2px solid var(--line);border-radius:999px;padding:3px 11px}
+.tag.on{background:var(--yellow);color:#141414;border-color:#141414}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-top:4px}
+.card li::marker{color:var(--c)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.num{background:var(--tint);border-radius:16px;padding:12px 14px}
+.num b{display:block;font:800 clamp(20px,2.3vw,27px)/1.1 Unbounded,sans-serif;color:var(--c);white-space:nowrap}
+.num.w2{grid-column:span 2}
+:root[data-theme=dark] .num b{color:light-dark(var(--c),#fff)}
+.num span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.35}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:13.5px;background:var(--tint);border-radius:8px;padding:3px 9px;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.go a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--c);padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
+.note{font-size:14px;color:var(--soft);font-style:italic}
+details{border-top:2px dashed light-dark(#d0ccc2,#3a3a40);padding-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:800 16px Unbounded,sans-serif}
+details[open] summary::before{content:"–"}
+.more{display:grid;gap:16px;margin-top:10px}
+.more h4{margin:0 0 4px;font:700 16px Figtree,sans-serif;color:var(--c)}
+:root[data-theme=dark] .more h4{color:light-dark(var(--c),#fff)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* featured */
+.feat .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:900px){.feat .body{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;gap:14px}
+.shot{border:2.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--shadow);background:#fff}
+.shot figcaption{font-size:14px;color:#4a4a4a;padding:8px 12px;border-top:2px solid #141414;background:#fff}
+figure{margin:0}
+.left{display:flex;flex-direction:column;gap:18px}
+
+/* flows and bars */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow div{flex:1 1 130px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--tint);position:relative}
+.flow b{display:block;font-size:15px}
+.flow span{display:block;font-size:14px;color:var(--soft);line-height:1.35;margin-top:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);background:var(--c);color:#fff;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;z-index:1}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:8px;background:light-dark(#efe9f0,#2a2a30);overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--c);border-radius:8px}
+.bar.top4 i em{background:var(--yellow);border-right:0;box-shadow:inset 0 0 0 2px #141414}
+.bar b{font-family:Unbounded,sans-serif;text-align:right}
+.weights{display:flex;flex-wrap:wrap;gap:8px}
+.weights span{font-size:14px;border:2px solid var(--line);border-radius:10px;padding:4px 10px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div{border-radius:16px;padding:14px 16px;background:var(--tint)}
+.split>div:first-child{border:2.5px solid var(--c)}
+.split>div:last-child{border:2.5px dashed light-dark(#b9b2c9,#55505f)}
+.split h4{margin:0 0 6px;font:700 16px Figtree,sans-serif}
+
+/* research */
+.research{background:var(--cobalt);color:#fff;border-block:2.5px solid var(--line)}
+.research h2{color:#fff}
+.research .head p{color:#dfe4ff}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}}
+.paper{background:#fff;color:#141414;border:2.5px solid #141414;border-radius:22px;padding:22px;box-shadow:6px 6px 0 #141414;display:flex;flex-direction:column;gap:12px}
+.paper .where{display:flex;flex-wrap:wrap;gap:8px}
+.paper .where span{font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px;background:var(--yellow);border:2px solid #141414}
+.paper .where span+span{background:#ffe0ec}
+.paper h3{font-size:clamp(18px,2vw,21px);line-height:1.2}
+.paper p{color:#3c3c3c;font-size:16px}
+.paper small{color:#666;font-size:14px;margin-top:auto}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
+.sk{border:2.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card);box-shadow:4px 4px 0 var(--shadow)}
+.sk h3{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:16px;height:16px;border-radius:5px;border:2px solid var(--line)}
+.sk .stack span{font-size:14.5px}
+
+/* about */
+.about{background:var(--tint);border-top:2.5px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border:2.5px solid var(--line);border-radius:22px;padding:24px;background:var(--card);box-shadow:6px 6px 0 var(--shadow)}
+.box h3{margin-bottom:14px}
+.big{font:800 clamp(40px,6vw,64px)/1 Unbounded,sans-serif;color:var(--cobalt)}
+.awards{display:grid;gap:12px}
+.award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.medal{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 18px Unbounded,sans-serif;border:2.5px solid #141414;color:#141414}
+
+/* contact */
+.contact{background:#141414;color:#fff}
+.contact h2{color:var(--yellow);font-size:clamp(36px,6vw,64px)}
+.contact p{color:#d6d3cc;max-width:56ch;margin-top:14px}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:800px){.reach{grid-template-columns:minmax(0,1fr)}}
+.reach a{display:block;text-decoration:none;border:2.5px solid #fff;border-radius:20px;padding:18px 20px;transition:transform .12s}
+.reach a:hover{transform:translateY(-3px)}
+.reach a:nth-child(1){background:var(--yellow);color:#141414;border-color:var(--yellow)}
+.reach a:nth-child(2){background:var(--pink);color:#141414;border-color:var(--pink)}
+.reach a:nth-child(3){background:#8fa2ff;color:#141414;border-color:#8fa2ff}
+.reach b{display:block;font:700 18px Unbounded,sans-serif}
+.reach span{display:block;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
+footer{background:#141414;color:#9a968e;font-size:14px;border-top:1px solid #2c2c2c}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i>JB</i><span>Janhavi Bulbule</span></a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Janhavi Bulbule</h1>
+      <div class="role"><span>AI Engineer</span><span>Full-Stack Developer</span><span>Research Enthusiast</span></div>
+      <p class="intro">I build intelligent, practical software systems at the intersection of Artificial Intelligence, backend engineering, information retrieval and emerging technologies. My work spans LLM-powered applications, multimodal machine learning, healthcare technology, financial security and research-driven engineering.</p>
+      <p class="intro">My projects focus on solving real-world problems through thoughtful system design, measurable evaluation, explainability and usable product experiences.</p>
+      <div class="cta">
+        <a class="btn dark" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/janhaviib">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/janhavi-bulbule">LinkedIn</a>
+      </div>
+    </div>
+
+    <svg class="art" viewBox="0 0 560 520" role="img" aria-label="Collage of my projects: a laptop showing code with checked skills, a phone showing a payment QR code, a handwriting spiral, a speech waveform and a heartbeat line">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a47f0"/><stop offset="1" stop-color="#1a2fb8"/></linearGradient>
+        <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a33"/><stop offset="1" stop-color="#e85d00"/></linearGradient>
+      </defs>
+      <!-- backdrop blobs -->
+      <circle cx="300" cy="250" r="210" fill="var(--card)" opacity=".55"/>
+      <circle cx="470" cy="90" r="46" fill="#ff4f8b" stroke="#141414" stroke-width="3"/>
+      <circle cx="70" cy="430" r="30" fill="#7b5cff" stroke="#141414" stroke-width="3"/>
+      <path d="M28 120 l14 -26 l14 26 l-14 26z" fill="#2fcf9a" stroke="#141414" stroke-width="3"/>
+
+      <!-- laptop: SkillProof -->
+      <g transform="translate(40 70) rotate(-4)">
+        <rect x="10" y="12" width="330" height="214" rx="16" fill="#141414"/>
+        <rect x="0" y="0" width="330" height="214" rx="16" fill="#fff" stroke="#141414" stroke-width="3"/>
+        <rect x="14" y="14" width="302" height="186" rx="8" fill="url(#scr)"/>
+        <circle cx="30" cy="30" r="5" fill="#ff4f8b"/><circle cx="46" cy="30" r="5" fill="#ffd23f"/><circle cx="62" cy="30" r="5" fill="#2fcf9a"/>
+        <g fill="#c9d1ff">
+          <rect x="34" y="52" width="120" height="9" rx="4"/><rect x="34" y="72" width="170" height="9" rx="4" opacity=".7"/>
+          <rect x="50" y="92" width="140" height="9" rx="4" opacity=".7"/><rect x="50" y="112" width="96" height="9" rx="4"/>
+          <rect x="34" y="132" width="190" height="9" rx="4" opacity=".7"/><rect x="34" y="152" width="120" height="9" rx="4" opacity=".7"/>
+        </g>
+        <rect x="30" y="106" width="250" height="21" rx="5" fill="#ffd23f" opacity=".25"/>
+        <g stroke="#141414" stroke-width="2.5">
+          <circle cx="226" cy="56" r="12" fill="#2fcf9a"/><circle cx="214" cy="116" r="12" fill="#2fcf9a"/><circle cx="246" cy="156" r="12" fill="#2fcf9a"/>
+        </g>
+        <g fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M220 56 l4 4 l8 -8"/><path d="M208 116 l4 4 l8 -8"/><path d="M240 156 l4 4 l8 -8"/>
+        </g>
+        <path d="M-22 214 h374 l-20 22 h-334z" fill="#e9e6df" stroke="#141414" stroke-width="3"/>
+        <rect x="128" y="-30" width="146" height="32" rx="16" fill="#ffd23f" stroke="#141414" stroke-width="3"/>
+        <text x="201" y="-9" text-anchor="middle" font-size="15" fill="#141414">skill → code proof</text>
+      </g>
+
+      <!-- phone: BeyondRange -->
+      <g transform="translate(372 150) rotate(7)">
+        <rect x="8" y="10" width="150" height="270" rx="26" fill="#141414"/>
+        <rect x="0" y="0" width="150" height="270" rx="26" fill="url(#ph)" stroke="#141414" stroke-width="3"/>
+        <rect x="12" y="34" width="126" height="200" rx="12" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+        <rect x="56" y="14" width="38" height="8" rx="4" fill="#141414"/>
+        <g fill="#141414" transform="translate(29 54)">
+          <rect x="0" y="0" width="26" height="26"/><rect x="6" y="6" width="14" height="14" fill="#fff"/><rect x="10" y="10" width="6" height="6"/>
+          <rect x="66" y="0" width="26" height="26"/><rect x="72" y="6" width="14" height="14" fill="#fff"/><rect x="76" y="10" width="6" height="6"/>
+          <rect x="0" y="66" width="26" height="26"/><rect x="6" y="72" width="14" height="14" fill="#fff"/><rect x="10" y="76" width="6" height="6"/>
+          <rect x="34" y="2" width="8" height="8"/><rect x="46" y="10" width="8" height="8"/><rect x="34" y="20" width="12" height="8"/>
+          <rect x="36" y="36" width="8" height="8"/><rect x="50" y="34" width="12" height="8"/><rect x="70" y="36" width="8" height="12"/><rect x="84" y="40" width="8" height="8"/>
+          <rect x="2" y="38" width="8" height="8"/><rect x="14" y="44" width="12" height="8"/><rect x="40" y="52" width="8" height="12"/>
+          <rect x="56" y="56" width="8" height="8"/><rect x="34" y="72" width="8" height="8"/><rect x="50" y="70" width="12" height="8"/>
+          <rect x="68" y="66" width="8" height="8"/><rect x="80" y="74" width="12" height="8"/><rect x="66" y="84" width="8" height="8"/><rect x="44" y="84" width="8" height="8"/>
+        </g>
+        <rect x="30" y="160" width="90" height="14" rx="7" fill="#ffe0c7"/>
+        <text x="75" y="198" text-anchor="middle" font-size="22" fill="#141414" font-family="Unbounded">₹ 250</text>
+        <text x="75" y="220" text-anchor="middle" font-size="12" fill="#e85d00">no internet</text>
+        <rect x="-26" y="-26" width="124" height="32" rx="16" fill="#fff" stroke="#141414" stroke-width="3"/>
+        <text x="36" y="-5" text-anchor="middle" font-size="15" fill="#141414">offline pay</text>
+      </g>
+
+      <!-- handwriting spiral card: Parkinson's -->
+      <g transform="translate(70 330) rotate(-7)">
+        <rect x="7" y="8" width="170" height="150" rx="18" fill="#141414"/>
+        <rect x="0" y="0" width="170" height="150" rx="18" fill="#ff4f8b" stroke="#141414" stroke-width="3"/>
+        <path d="M85 75 c0 -6 8 -6 8 0 c0 12 -18 12 -18 0 c0 -18 28 -18 28 0 c0 24 -38 24 -38 0 c0 -30 48 -30 48 0 c0 36 -58 36 -58 0 c0 -40 66 -42 68 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <text x="85" y="140" text-anchor="middle" font-size="14" fill="#141414">handwriting</text>
+      </g>
+
+      <!-- waveform card -->
+      <g transform="translate(250 370) rotate(3)">
+        <rect x="7" y="8" width="150" height="96" rx="18" fill="#141414"/>
+        <rect x="0" y="0" width="150" height="96" rx="18" fill="#7b5cff" stroke="#141414" stroke-width="3"/>
+        <g fill="#fff">
+          <rect x="18" y="40" width="7" height="16" rx="3"/><rect x="30" y="30" width="7" height="36" rx="3"/><rect x="42" y="20" width="7" height="56" rx="3"/>
+          <rect x="54" y="34" width="7" height="28" rx="3"/><rect x="66" y="16" width="7" height="64" rx="3"/><rect x="78" y="28" width="7" height="40" rx="3"/>
+          <rect x="90" y="38" width="7" height="20" rx="3"/><rect x="102" y="24" width="7" height="48" rx="3"/><rect x="114" y="36" width="7" height="24" rx="3"/><rect x="126" y="42" width="7" height="12" rx="3"/>
+        </g>
+        <text x="75" y="120" text-anchor="middle" font-size="14" fill="var(--sunInk)">“aaa” speech</text>
+      </g>
+
+      <!-- heartbeat sticker: OwnYourHealth -->
+      <g transform="translate(420 440) rotate(-5)">
+        <rect x="5" y="6" width="124" height="58" rx="29" fill="#141414"/>
+        <rect x="0" y="0" width="124" height="58" rx="29" fill="#2fcf9a" stroke="#141414" stroke-width="3"/>
+        <path d="M14 30 h24 l8 -14 l10 28 l9 -22 l6 8 h40" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+
+    <div class="facts" style="grid-column:1/-1">
+      <div class="fact"><b>9.2</b><span>CGPA, B.Tech CSE (AI) at VIT Pune</span></div>
+      <div class="fact"><b>2</b><span>Research papers presented: ICCCT'26 Goa, ICTBIG'26 Indore</span></div>
+      <div class="fact"><b>1</b><span>Patent draft prepared for BeyondRange</span></div>
+      <div class="fact"><b>2nd &amp; 3rd</b><span>VIT CodeApex hackathons</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Six systems across AI, healthcare, payments and travel. Team projects are marked with the team size; open any card for how it works.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button id="f-ai" data-f="ai" aria-pressed="false"><i style="background:var(--cobalt)"></i>AI &amp; LLM Engineering</button>
+      <button id="f-health" data-f="health" aria-pressed="false"><i style="background:#e23a75"></i>Healthcare AI &amp; Technology</button>
+      <button id="f-fin" data-f="fin" aria-pressed="false"><i style="background:#e85d00"></i>FinTech &amp; Security</button>
+      <button id="f-product" data-f="product" aria-pressed="false"><i style="background:var(--violet)"></i>Product Engineering</button>
+    </div>
+
+    <div class="grid">
+
+      <!-- SkillProof -->
+      <article class="card wide feat c-ai" data-g="ai">
+        <div class="top">
+          <span class="cat">AI Engineering · LLM Agents · Semantic Search · Recommendation Systems</span>
+          <h3>SkillProof AI</h3>
+          <p class="sub">Evidence-based developer intelligence and AI career agent</p>
+        </div>
+        <div class="body">
+          <div class="left">
+            <div class="tags"><span class="tag on">Solo developer</span><span class="tag">Live and deployed</span></div>
+            <p>Job platforms lean on resume keywords. SkillProof AI analyses a developer's GitHub repositories and resume, extracts technical skills, links each skill to the code that supports it, and matches the developer with relevant jobs. An AI career agent searches jobs, analyses skill gaps, explains recommendations and answers questions about the developer's profile.</p>
+            <div class="nums">
+              <div class="num"><b>5,000+</b><span>job listings indexed</span></div>
+              <div class="num w2"><b>0.475 → 0.663</b><span>NDCG@10 over keyword search, 468 graded judgments</span></div>
+              <div class="num"><b>0.949</b><span>skill-extraction F1 on labelled postings</span></div>
+              <div class="num w2"><b>233 s → 4 s</b><span>repository processing time</span></div>
+              <div class="num"><b>2–80 ms</b><span>search latency</span></div>
+              <div class="num"><b>238</b><span>backend tests, plus frontend and end-to-end tests</span></div>
+            </div>
+            <div class="go">
+              <a href="https://skillproof-2j9l.onrender.com">Live demo ↗</a>
+              <a href="https://github.com/janhaviib/skillproof-ai">Code on GitHub ↗</a>
+            </div>
+            <p class="note">The demo runs on a free server, so the first load can take about a minute.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot"><img src="img/overview.webp" alt="SkillProof AI overview screen with proven skills and top job matches" width="1400" height="875" loading="lazy"><figcaption>Overview: skills backed by code, and the best-matching jobs</figcaption></figure>
+            <figure class="shot"><img src="img/match-breakdown.webp" alt="SkillProof AI match breakdown showing matched and missing skills for one job" width="1400" height="875" loading="lazy"><figcaption>Match breakdown: matched and missing skills for one job</figcaption></figure>
+          </div>
+          <details style="grid-column:1/-1">
+            <summary>How it works</summary>
+            <div class="more">
+              <div class="cols">
+                <div><h4>GitHub intelligence and skill extraction</h4><ul>
+                  <li>Analyses public GitHub repositories and their source code.</li>
+                  <li>Extracts technical skills with LLM structured outputs.</li>
+                  <li>Connects each skill to the repository files and code that support it.</li>
+                  <li>Separates skills that are merely detected from skills backed by meaningful implementation.</li></ul></div>
+                <div><h4>Hybrid job search</h4><ul>
+                  <li>Ingests and normalises job listings from multiple sources.</li>
+                  <li>Combines PostgreSQL full-text search with vector semantic retrieval.</li>
+                  <li>Embeddings from FastEmbed with BGE models.</li>
+                  <li>Reciprocal Rank Fusion merges keyword and semantic rankings.</li>
+                  <li>Filters for location, experience and work mode.</li></ul></div>
+                <div><h4>Explainable job matching</h4><ul>
+                  <li>Compares the developer's profile with each job's requirements.</li>
+                  <li>Shows matched and missing skills in a match breakdown.</li>
+                  <li>Recommends jobs by skill alignment.</li></ul></div>
+                <div><h4>AI career agent</h4><ul>
+                  <li>LLM tool-calling architecture.</li>
+                  <li>Searches jobs, retrieves the profile and analyses skill gaps.</li>
+                  <li>Keeps conversational context and validates every evidence reference.</li></ul></div>
+              </div>
+              <div><h4>Evaluation</h4><p>Retrieval is measured with NDCG@10, extraction with precision, recall and F1, and the agent is tested on tool selection and citation correctness.</p></div>
+              <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>SQLAlchemy</span><span>Alembic</span><span>FastEmbed</span><span>BGE embeddings</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Bun</span><span>Turborepo</span><span>uv</span><span>Docker</span><span>Render</span><span>Neon</span><span>GitHub Actions</span><span>pytest</span><span>Playwright</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- BeyondRange -->
+      <article class="card wide c-fin" data-g="fin">
+        <div class="top">
+          <span class="cat">FinTech · Android Engineering · Applied Cryptography · Cybersecurity</span>
+          <h3>BeyondRange</h3>
+          <p class="sub">A two-scan offline QR payment protocol with device-bound keys and deferred settlement</p>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag on">Team of 5</span><span class="tag">Android prototype shown on two devices</span><span class="tag">Patent draft prepared</span></div>
+          <p>Two people complete a digital payment when neither phone has internet. The phones verify each other locally through two QR scans, and the signed payment settles with the bank once either phone is back online. The prototype uses simulated money.</p>
+          <div class="flow">
+            <div><b>Register</b><span>Device keys in Android Keystore; bank signs the certificate</span></div>
+            <div><b>Scan 1: request</b><span>Receiver's signed amount, nonce and 2-minute expiry</span></div>
+            <div><b>Verify offline</b><span>Payer checks certificate, signature, limits and block list</span></div>
+            <div><b>Scan 2: pay</b><span>Wallet debited, counter bumped, payment signed and hash-linked</span></div>
+            <div><b>Receiver checks</b><span>Signature, amount, identity and one-time nonce</span></div>
+            <div><b>Settle later</b><span>Bank re-verifies and posts with double-entry bookkeeping</span></div>
+          </div>
+          <div class="nums">
+            <div class="num"><b>₹500</b><span>max per offline payment</span></div>
+            <div class="num"><b>₹2,000</b><span>max offline wallet balance</span></div>
+            <div class="num"><b>7 days</b><span>max time offline</span></div>
+            <div class="num"><b>50</b><span>payments between syncs</span></div>
+            <div class="num"><b>9 / 9</b><span>QR scans succeeded in bright-light testing (error-correction level L)</span></div>
+          </div>
+          <details>
+            <summary>Protocol and security details</summary>
+            <div class="more">
+              <div class="cols">
+                <div><h4>Secure device registration</h4><ul>
+                  <li>Each device creates separate Pay and Receive identities.</li>
+                  <li>Key pairs come from Android Keystore, hardware-backed where supported.</li>
+                  <li>The bank issues signed identity certificates; private signing keys stay on the device.</li></ul></div>
+                <div><h4>First scan: payment request</h4><ul>
+                  <li>The receiver enters the amount.</li>
+                  <li>The app signs a request with the receiver identity, amount, unique nonce and expiry.</li>
+                  <li>The request becomes the first QR code and expires after two minutes.</li></ul></div>
+                <div><h4>Offline verification</h4><ul>
+                  <li>The payer scans the request and verifies the bank-issued certificate and signature.</li>
+                  <li>It checks expiry, block-list freshness, amount and offline wallet limits, all without internet.</li></ul></div>
+                <div><h4>Second scan: payment</h4><ul>
+                  <li>After the payer confirms, the offline wallet is debited.</li>
+                  <li>A monotonic counter increments and the payment links to the previous one by SHA-256 hash.</li>
+                  <li>The device-protected key signs it, and it is shown as the second QR code.</li></ul></div>
+                <div><h4>Receiver verification</h4><ul>
+                  <li>The receiver verifies the payer certificate, signature, amount and its own identity.</li>
+                  <li>The request nonce is checked to block replays; a valid payment is marked received.</li></ul></div>
+                <div><h4>Deferred bank settlement</h4><ul>
+                  <li>Pending payments sync when either device reconnects.</li>
+                  <li>The bank re-verifies signatures, counters and hash chains.</li>
+                  <li>Duplicates are ignored, conflicting claims are detected, and valid payments are posted with double-entry bookkeeping before the receiver is settled.</li></ul></div>
+              </div>
+              <div><h4>Security highlights</h4><ul>
+                <li>Hardware-backed keys with Android Keystore, TEE and StrongBox where supported.</li>
+                <li>ES256 signatures (ECDSA P-256 with SHA-256) and compact bank-issued certificates.</li>
+                <li>One-time nonces, monotonic counters and a SHA-256 hash-linked payment history.</li>
+                <li>Trusted-time checks, signed block lists, and wallet and per-payment limits.</li>
+                <li>QR payloads in deterministic CBOR, signed as COSE_Sign1, encoded as Base45.</li>
+                <li>Also: two-minute request expiry and thirty-day certificate validity.</li></ul></div>
+              <div><h4>Patent draft</h4><p>“BeyondRange: A Two-Scan Offline QR Payment Protocol with Device-Bound Keys and Deferred Settlement.” A draft has been prepared; no filing or grant is claimed.</p></div>
+              <p class="note">An integration of established cryptographic mechanisms, not a new algorithm, and not a live or RBI-approved payment service.</p>
+              <div class="stack"><span>Kotlin</span><span>Android</span><span>Android Keystore</span><span>TEE</span><span>StrongBox</span><span>BiometricPrompt</span><span>ES256</span><span>SHA-256</span><span>CBOR</span><span>COSE_Sign1</span><span>Base45</span><span>QR codes</span><span>Bluetooth</span><span>Python</span><span>PostgreSQL</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- Parkinson's -->
+      <article class="card c-health" data-g="health">
+        <div class="top">
+          <span class="cat">Healthcare AI · Deep Learning · Multimodal ML · Explainable AI</span>
+          <h3>Parkinson's Multimodal Prediction</h3>
+          <p class="sub">Explainable multimodal machine learning for Parkinson's prediction</p>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag on">Paper presented at ICCCT'26, Goa</span></div>
+          <p>Combines three behavioural signals, finger tapping, handwriting and speech, so that motor, writing and voice cues back each other up instead of relying on one model.</p>
+          <div class="bars" aria-label="Reported accuracy by model">
+            <div class="bar"><span>Finger tapping</span><i><em style="width:81%"></em></i><b>81%</b></div>
+            <div class="bar"><span>Handwriting</span><i><em style="width:80%"></em></i><b>80%</b></div>
+            <div class="bar"><span>Speech</span><i><em style="width:85%"></em></i><b>85%</b></div>
+            <div class="bar top4"><span><strong>Weighted fusion</strong></span><i><em style="width:92%"></em></i><b>92%</b></div>
+          </div>
+          <div class="weights"><span>Tapping weight 2</span><span>Handwriting weight 2</span><span>Speech weight 1</span><span>Threshold 2.5</span></div>
+          <details>
+            <summary>The three models</summary>
+            <div class="more">
+              <div><h4>Finger tapping</h4><p>A Random Forest on tapping and movement features, explained feature by feature with SHAP.</p></div>
+              <div><h4>Handwriting</h4><p>A VGG16-based CNN with transfer learning; Grad-CAM heatmaps show which parts of the image drove each prediction.</p></div>
+              <div><h4>Speech</h4><p>Sustained vowel recordings (“aaa”) turned into YAMNet audio embeddings, then classified.</p></div>
+              <div><h4>Fusion</h4><p>Weighted majority voting combines the three predictions.</p></div>
+              <p class="note">A research prototype, not a clinically validated diagnostic tool.</p>
+              <div class="stack"><span>Python</span><span>TensorFlow / Keras</span><span>scikit-learn</span><span>Random Forest</span><span>VGG16</span><span>YAMNet</span><span>SHAP</span><span>Grad-CAM</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- TrustSAR -->
+      <article class="card c-ai" data-g="ai">
+        <div class="top">
+          <span class="cat">AI Governance · LLM Engineering · RegTech · Explainable AI</span>
+          <h3>TrustSAR</h3>
+          <p class="sub">Explainable SAR governance: checking AI-written Suspicious Activity Reports against evidence</p>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag on">Paper presented at ICTBIG'26, Indore</span></div>
+          <p>LLMs can draft Suspicious Activity Reports, but a draft can contain unsupported claims, missing evidence or wrong interpretations. TrustSAR treats every AI report as a draft and checks it after generation, before anyone relies on it.</p>
+          <div class="flow">
+            <div><b>LLM drafts</b><span>Structured SAR from the case data</span></div>
+            <div><b>Claims checked</b><span>Each claim validated against evidence</span></div>
+            <div><b>Human review</b><span>Role-based approval, with explanations</span></div>
+            <div><b>Audit log</b><span>Every decision traceable</span></div>
+          </div>
+          <details>
+            <summary>Core ideas</summary>
+            <div class="more">
+              <ul>
+                <li>LLM-assisted generation of structured Suspicious Activity Reports.</li>
+                <li>Evidence-based validation of the claims in each generated report.</li>
+                <li>Explainable review of AI-generated content.</li>
+                <li>Human-in-the-loop governance with role-based review workflows.</li>
+                <li>Audit logging for accountability, traceability and responsible AI use.</li>
+              </ul>
+              <div><h4>Paper</h4><p>“TrustSAR: A Post-Generation AI Assurance Framework for Evidence-Based Validation of AI-Generated Suspicious Activity Reports.”</p></div>
+              <div class="stack"><span>LLMs</span><span>Python</span><span>React</span><span>PostgreSQL</span><span>AWS</span></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- OwnYourHealth -->
+      <article class="card c-health" data-g="health">
+        <div class="top">
+          <span class="cat">Healthcare Technology · Full-Stack Development · AI · OCR</span>
+          <h3>OwnYourHealth</h3>
+          <p class="sub">Patient-owned health records with consent-controlled sharing</p>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag on">Team of 4</span><span class="tag">My part: the product idea, and the AI and OCR features</span></div>
+          <p>Medical records end up scattered across hospitals, labs and clinics. OwnYourHealth keeps them in one place the patient controls, and lets doctors see them only with the patient's consent.</p>
+          <div class="flow">
+            <div><b>Doctor scans QR</b><span>Requests access</span></div>
+            <div><b>Patient approves</b><span>Before detailed records open</span></div>
+            <div><b>Time-limited view</b><span>Revocable at any time</span></div>
+            <div><b>Logged</b><span>Every view and override</span></div>
+          </div>
+          <details>
+            <summary>Features</summary>
+            <div class="more">
+              <div><h4>OCR and AI report processing (my part)</h4><ul>
+                <li>Processes uploaded medical documents and scanned reports.</li>
+                <li>Tesseract OCR extracts information from scans.</li>
+                <li>AI-assisted extraction and structured summaries with Gemini.</li>
+                <li>Builds a consolidated patient history, with each item linked to its source report.</li></ul></div>
+              <div class="cols">
+                <div><h4>Patient-owned records</h4><ul>
+                  <li>Upload and organise reports.</li>
+                  <li>Patient profiles and health history.</li>
+                  <li>Emergency information kept apart from detailed records.</li></ul></div>
+                <div><h4>Emergency access</h4><ul>
+                  <li>Emergency profile with blood group and allergies.</li>
+                  <li>Emergency override, logged at once and clearly flagged.</li></ul></div>
+              </div>
+              <div><h4>Security and audit</h4><p>JWT authentication, role-based access control, access logs, session history, and audit records for report views, profile access and emergency overrides.</p></div>
+              <div class="stack"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>JWT</span><span>Tesseract OCR</span><span>Gemini</span></div>
+            </div>
+          </details>
+          <div class="go">
+            <a href="https://ownyourhealth.pages.dev">Patient app ↗</a>
+            <a href="https://ownyourhealth-doctor.pages.dev">Doctor web ↗</a>
+            <a href="https://github.com/yashrajarvind06/Own-Your-Health">Team repo ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- LiveTrip -->
+      <article class="card c-product" data-g="product">
+        <div class="top">
+          <span class="cat">AI Applications · Travel Technology · Personalisation · Product Engineering</span>
+          <h3>LiveTrip</h3>
+          <p class="sub">Dynamic, context-aware AI travel planning</p>
+        </div>
+        <div class="body">
+          <p>Itineraries go stale the moment the weather turns, traffic builds or a train runs late. LiveTrip explores a living itinerary: a personalised day-wise plan that can adapt as conditions change.</p>
+          <div class="split">
+            <div><h4>Built</h4><ul>
+              <li>Takes destination, trip length, budget and preferences.</li>
+              <li>Generates a structured day-wise itinerary.</li>
+              <li>Organises activities and places around the traveller's needs.</li></ul></div>
+            <div><h4>Exploring next</h4><ul>
+              <li>Adjusting plans for weather, traffic, events and delays.</li>
+              <li>Conversational travel assistant.</li>
+              <li>Notifications and automatic rescheduling.</li></ul></div>
+          </div>
+          <div><h4 style="margin:0 0 6px;font-size:16px">Technology direction</h4><div class="stack"><span>Google Maps</span><span>Firebase</span><span>Google Cloud</span><span>Gemini / Vertex AI</span></div></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="research band" id="research">
+  <div class="wrap">
+    <div class="head">
+      <h2>Research</h2>
+      <p>Two papers presented at conferences this year, and a patent draft from a team project.</p>
+    </div>
+    <div class="papers">
+      <article class="paper">
+        <div class="where"><span>ICTBIG'26</span><span>Indore</span></div>
+        <h3>TrustSAR: A Post-Generation AI Assurance Framework for Evidence-Based Validation of AI-Generated Suspicious Activity Reports</h3>
+        <p>How to check that AI-written compliance reports are backed by evidence, explainable and accountable before anyone acts on them.</p>
+        <small>Presented. Proceedings link to come.</small>
+      </article>
+      <article class="paper">
+        <div class="where"><span>ICCCT'26</span><span>Goa</span></div>
+        <h3>Explainable multimodal machine learning for Parkinson's prediction</h3>
+        <p>Finger tapping, handwriting and speech models fused by weighted voting, explained with SHAP and Grad-CAM.</p>
+        <small>Presented. Paper title and proceedings link to come.</small>
+      </article>
+      <article class="paper">
+        <div class="where"><span>Patent draft</span><span>Team of 5</span></div>
+        <h3>BeyondRange: A Two-Scan Offline QR Payment Protocol with Device-Bound Keys and Deferred Settlement</h3>
+        <p>Covers the two-scan protocol, hardware-protected identities, signed offline payments, replay protection, hash-linked counters and deferred settlement.</p>
+        <small>Draft prepared. No filing or grant claimed.</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>Grouped by what I use them for.</p></div>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap two">
+    <div class="box">
+      <h3>Education</h3>
+      <p style="font-weight:700;font-size:19px">Vishwakarma Institute of Technology (VIT), Pune</p>
+      <p style="color:var(--soft)">B.Tech, Computer Science and Engineering (Artificial Intelligence) · 2024 – 2028</p>
+      <div style="display:flex;align-items:end;gap:14px;margin-top:20px"><span class="big">9.2</span><span style="color:var(--soft);padding-bottom:6px">CGPA out of 10</span></div>
+      <div class="stack" style="margin-top:16px"><span>Data Structures &amp; Algorithms</span><span>OOP</span><span>DBMS</span><span>Machine Learning</span></div>
+    </div>
+    <div class="box">
+      <h3>Achievements</h3>
+      <div class="awards">
+        <div class="award"><span class="medal" style="background:#d9dde3">2nd</span><div><b>VIT CodeApex Hackathon</b><br><span style="color:var(--soft)">Team event</span></div></div>
+        <div class="award"><span class="medal" style="background:#f2b27a">3rd</span><div><b>VIT CodeApex 2.0 Hackathon</b><br><span style="color:var(--soft)">Team event</span></div></div>
+        <div class="award"><span class="medal" style="background:var(--yellow)">2×</span><div><b>Conference presentations</b><br><span style="color:var(--soft)">ICCCT'26 Goa and ICTBIG'26 Indore</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>I'm looking for internships in AI and backend engineering. The fastest way to reach me is email.</p>
+    <div class="reach">
+      <a href="mailto:janhavi.bulbule241@vit.edu"><b>Email</b><span>janhavi.bulbule241@vit.edu</span></a>
+      <a href="https://github.com/janhaviib"><b>GitHub</b><span>github.com/janhaviib</span></a>
+      <a href="https://www.linkedin.com/in/janhavi-bulbule"><b>LinkedIn</b><span>linkedin.com/in/janhavi-bulbule</span></a>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-block:20px">
+  <div class="wrap"><span>© 2026 Janhavi Bulbule</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+{
+  const words = ['LLM agents','Tool calling','Hybrid search','pgvector','RAG','Evals','FastAPI','PostgreSQL','React','Multimodal ML','Explainable AI','Android Keystore','OCR','Docker'];
+  const run = words.map(w => `<span>${w}</span><span style="color:#555">✦</span>`).join('');
+  document.getElementById('tape').innerHTML = run + run;
+
+  const skills = [
+    ['LLMs & agents', 'var(--cobalt)', ['Tool calling','Structured outputs (JSON schema)','RAG with citation checks','LLM-as-judge','Evals: NDCG, MRR, F1','Gemini API']],
+    ['Search & ML', 'var(--pink)', ['Embeddings','pgvector','Hybrid search (RRF)','Ranking','TensorFlow / Keras','scikit-learn','SHAP','Grad-CAM','OCR (Tesseract)']],
+    ['Backend & data', 'var(--orange)', ['Python','FastAPI','SQLAlchemy','PostgreSQL','SQL','Alembic','REST APIs','GitHub API','JWT auth','C++']],
+    ['Frontend', 'var(--violet)', ['TypeScript','React','Tailwind CSS','Vite']],
+    ['Mobile & security', 'var(--mint)', ['Kotlin','Android','Android Keystore','ES256 signatures','CBOR / COSE']],
+    ['DevOps & quality', 'var(--yellow)', ['Docker','Render','AWS','GitHub Actions CI','pytest','Playwright','Git']]
+  ];
+  document.getElementById('sk').innerHTML = skills.map(([t, c, l]) =>
+    `<div class="sk"><h3><i style="background:${c}"></i>${t.replace('&','&amp;')}</h3><div class="stack">${l.map(s => `<span>${s}</span>`).join('')}</div></div>`).join('');
+
+  const btns = [...document.querySelectorAll('.chips button')];
+  const cards = [...document.querySelectorAll('.grid .card')];
+  const show = f => {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.g === f); });
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.f)));
+}
+</script>
+</body>
+</html>
